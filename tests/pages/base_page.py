@@ -7,7 +7,7 @@ import os
 import re
 from urllib.parse import urlparse
 
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
@@ -84,21 +84,59 @@ class BasePage:
     def wait_for_invisible(self, locator):
         return self.wait.until(EC.invisibility_of_element_located(locator))
 
+    def scroll_into_view(self, element):
+        """Jump to ``element`` instantly before interacting with it.
+
+        The application's stylesheet sets ``html { scroll-behavior: smooth; }``.  Selenium scrolls an
+        element into view just before clicking it, and with smooth scrolling that scroll is *animated*,
+        so the click is sent while the page is still moving and lands on whatever element happens to be
+        under the pointer (ElementClickInterceptedException).  An explicit ``behavior: 'instant'`` scroll
+        overrides the CSS and makes every click deterministic.
+        """
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});",
+            element,
+        )
+        return element
+
+    def click_element(self, element):
+        """Scroll an already-located element into view (instantly) and click it."""
+        self.scroll_into_view(element).click()
+
     def click(self, locator):
-        self.wait.until(EC.element_to_be_clickable(locator)).click()
+        element = self.wait.until(EC.element_to_be_clickable(locator))
+        self.click_element(element)
+
+    def wait_until_stale(self, element):
+        """Wait until ``element`` belongs to a page that has been replaced by a navigation.
+
+        ``EC.staleness_of`` only treats StaleElementReferenceException as "gone".  While Chrome is
+        tearing down the old document it can instead raise a plain WebDriverException ("Node with
+        given id does not belong to the document"), which made tests fail at random.  Both mean
+        the old page is gone, so both count as success here.
+        """
+
+        def _is_stale(driver):
+            try:
+                element.is_enabled()
+                return False
+            except (StaleElementReferenceException, WebDriverException):
+                return True
+
+        self.wait.until(_is_stale, message="The page did not reload after the click")
 
     def click_and_wait_for_reload(self, locator):
         """Click something that triggers a full page load and wait for the new page."""
         old_page = self.driver.find_element(By.TAG_NAME, "html")
         self.click(locator)
-        self.wait.until(EC.staleness_of(old_page))
+        self.wait_until_stale(old_page)
         self.wait_until_loaded()
 
     def click_element_and_wait_for_reload(self, element):
         old_page = self.driver.find_element(By.TAG_NAME, "html")
         self.wait.until(lambda d: element.is_displayed() and element.is_enabled())
-        element.click()
-        self.wait.until(EC.staleness_of(old_page))
+        self.click_element(element)
+        self.wait_until_stale(old_page)
         self.wait_until_loaded()
 
     def type_text(self, locator, text, clear=True):
@@ -184,12 +222,12 @@ class BasePage:
         Accepting submits a form, so we wait for the resulting page load; dismissing leaves the page alone.
         """
         old_page = self.driver.find_element(By.TAG_NAME, "html")  # must be grabbed BEFORE the dialog opens
-        element.click()
+        self.click_element(element)
         alert = self.wait.until(EC.alert_is_present())
         text = alert.text
         if accept:
             alert.accept()
-            self.wait.until(EC.staleness_of(old_page))
+            self.wait_until_stale(old_page)
             self.wait_until_loaded()
         else:
             alert.dismiss()

@@ -73,8 +73,8 @@ class CartPanel:
     def _act_and_wait(self, name, link_css, expected_quantity):
         item = self._line_element(name)
         old_page = self.driver.find_element(By.TAG_NAME, "html")
-        item.find_element(By.CSS_SELECTOR, link_css).click()
-        self.wait.until(EC.staleness_of(old_page))
+        self.page.click_element(item.find_element(By.CSS_SELECTOR, link_css))
+        self.page.wait_until_stale(old_page)
         self.page.wait_until_loaded()
         self.wait.until(
             lambda d: self.quantity_of(name) == expected_quantity,
