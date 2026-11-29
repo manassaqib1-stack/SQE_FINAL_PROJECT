@@ -216,3 +216,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Test reports (pytest-html, JUnit XML, failure screenshots)
+reports/
+.coverage
