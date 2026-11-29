@@ -24,7 +24,7 @@ class AdminBrandsPage(BasePage):
         box.clear()
         if brand:
             box.send_keys(brand)
-        form.find_element(By.CSS_SELECTOR, "button").click()
+        self.click_element(form.find_element(By.CSS_SELECTOR, "button"))
         return self
 
     def update_brand(self, product_id, brand):
