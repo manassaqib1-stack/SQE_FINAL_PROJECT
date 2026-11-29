@@ -1,0 +1,58 @@
+[
+  {
+    "id": "p-watch",
+    "name": "Aurora Smartwatch",
+    "description": "Sleek fitness tracker with heart-rate monitoring and sleep insights.",
+    "price": 129.99,
+    "imageUrl": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "brand": "PulseTech",
+    "media": [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    ]
+  },
+  {
+    "id": "p-backpack",
+    "name": "CloudLite Backpack",
+    "description": "Weather-resistant everyday backpack for commuting and travel.",
+    "price": 74.5,
+    "imageUrl": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "brand": "Northstar",
+    "media": []
+  },
+  {
+    "id": "p-headphones",
+    "name": "Mira Wireless Headphones",
+    "description": "Immersive audio with adaptive noise cancellation.",
+    "price": 159.0,
+    "imageUrl": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "brand": "SoundNest",
+    "media": []
+  },
+  {
+    "id": "p-lamp",
+    "name": "Luma Desk Lamp",
+    "description": "Minimalist desk lamp with warm ambient lighting.",
+    "price": 54.0,
+    "imageUrl": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "brand": "PulseTech",
+    "media": []
+  },
+  {
+    "id": "p-hoodie",
+    "name": "Cozy Hoodie",
+    "description": "Soft fleece for cold mornings.",
+    "price": 49.99,
+    "imageUrl": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "brand": "Northstar",
+    "media": []
+  },
+  {
+    "id": "p-case",
+    "name": "Phone Case",
+    "description": "Protective case for everyday use.",
+    "price": 12.0,
+    "imageUrl": "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    "brand": "CloudLite",
+    "media": []
+  }
+]
